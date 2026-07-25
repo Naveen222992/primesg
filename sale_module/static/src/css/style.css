@@ -1,0 +1,120 @@
+/* Custom notification styling for sidebar appearance */
+.o_notification {
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.o_notification_fade_in {
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* Notification container positioning */
+.o_notification_manager {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+}
+
+/* Notification buttons styling */
+.o_notification .o_notification_buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 0 16px 16px;
+}
+
+.o_notification .o_notification_buttons button {
+    flex: 1;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.o_notification .o_notification_buttons button.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.o_notification .o_notification_buttons button.btn-primary:hover {
+    background: #0056b3;
+}
+
+.o_notification .o_notification_buttons button:not(.btn-primary) {
+    background: #f8f9fa;
+    color: #495057;
+    border: 1px solid #dee2e6;
+}
+
+.o_notification .o_notification_buttons button:not(.btn-primary):hover {
+    background: #e9ecef;
+}
+
+/* Close button (X) styling */
+.o_notification .o_notification_close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #6c757d;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.o_notification .o_notification_close:hover {
+    background: #f8f9fa;
+    color: #495057;
+}
+.o_parent_child_container { padding: 6px; }
+
+/* Parent (Blue) */
+.o-pc-parent-row {
+    background-color: #eaf3ff;
+    border-left: 4px solid #2b6cb0;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+/* Child (Green) */
+.o-pc-child-row {
+    background-color: #f0fff0;
+    padding: 8px 12px;
+    margin: 6px 0 6px 20px;
+    border-radius: 4px;
+}
+
+/* Add Product button */
+.o-pc-add-child-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #cfcfcf;
+    cursor: pointer;
+    text-decoration: none;
+}

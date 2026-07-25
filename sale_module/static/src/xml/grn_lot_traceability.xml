@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="TraceabilityReport_GRN_LOT" t-inherit="stock.TraceabilityReport" t-inherit-mode="extension">
+         <xpath expr="//thead/tr/th[4]" position="replace">
+            <th class="o_report_line_header">Serial No</th>
+        </xpath>
+
+         <xpath expr="//thead/tr/th[4]" position="after">
+            <th class="o_report_line_header">GRN No</th>
+            <th class="o_report_line_header">Lot No</th>
+        </xpath>
+    </t>
+</templates>

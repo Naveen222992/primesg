@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="group_inventory_info" model="res.groups">
+        <field name="name">Inventory Info</field>
+    </record>
+
+    <record id="group_hide_rfq_price_tax" model="res.groups">
+        <field name="name">Hide RFQ Price &amp; Taxes</field>
+    </record>
+
+<!--    <record id="group_create_picking_manually" model="res.groups">-->
+<!--        <field name="name">Is Create Picking Manually</field>-->
+<!--        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>-->
+<!--    </record>-->
+
+</odoo>

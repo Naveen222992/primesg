@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <template id="report_coc_invoice_view_id">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.basic_layout">
+                        <div class="page">
+                            <t t-call="sale_module.report_common_header">
+                                <t t-set="doc_title" t-value="'Certificate Of Conformance'"/>
+                            </t>
+                            <t t-set="fmt" t-value="lambda n: '{:,.2f}'.format(n or 0.0)"/>
+                            <div class="row" style="margin-top:15px; margin-left:0; margin-right:0;font-size: 13px;">
+                                <!-- LEFT BLOCK -->
+                                <div class="col-6" style="padding:0; border-right:1px solid #000;">
+                                     <div style="padding:8px; border-left:1px solid #000;border-top:1px solid #000;">
+                                        <strong>Invoice No. : &#160;</strong> <t t-esc="doc.name or 'N/A'"/>
+                                    </div>
+                                </div>
+                                <!-- RIGHT BLOCK -->
+                                <div class="col-6" style="padding:0;">
+                                    <div style="padding:8px; border-right:1px solid #000;border-top:1px solid #000;">
+                                        <strong>COC No. : &#160;</strong> <t t-esc="doc.coc_number or 'N/A'"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-left:0; margin-right:0;font-size:13px;">
+                                <!-- LEFT BLOCK -->
+                                <div class="col-6" style="padding:0; border-right:1px solid #000;">
+                                    <div style="padding:8px; border-left:1px solid #000; border-bottom:1px solid #000;border-top:1px solid #000">
+                                        <strong>For : Account No. [<t t-esc="doc.partner_id.customer_code or ''"/>]</strong>
+                                    </div>
+                                    <div style="padding:8px; border-left:1px solid #000; border-bottom:0px;height:180px;">
+<!--                                        <address  class="mb-0" t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address","name"]}'/>-->
+                                        <div>
+                                            <span t-esc="doc.partner_id.name"/><br/>
+
+                                            <t t-if="doc.street">
+                                                <span t-esc="doc.street"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.street2">
+                                                <span t-esc="doc.street2"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.city">
+                                                <span t-esc="doc.city"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.state_id">
+                                                <span t-esc="doc.state_id.name"/>,
+                                            </t>
+
+                                            <t t-if="doc.zip">
+                                                <span t-esc="doc.zip"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.country_id">
+                                                <span t-esc="doc.country_id.name"/>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- RIGHT BLOCK -->
+                                <div class="col-6" style="padding:0;">
+                                    <div style="padding:8px; border-right:1px solid #000; border-bottom:1px solid #000;border-top:1px solid #000;">
+                                        <strong>Ship To:</strong>
+                                    </div>
+                                    <div style="padding:8px; border-right:1px solid #000; border-bottom:0px;height:180px;">
+<!--                                        <address  class="mb-0" t-field="doc.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address","name",]}'/>-->
+                                        <t t-if="doc.partner_shipping_id">
+                                            <div>
+                                                <span t-esc="doc.partner_shipping_id.name"/><br/>
+
+                                                <t t-if="doc.partner_shipping_street">
+                                                    <span t-esc="doc.partner_shipping_street"/><br/>
+                                                </t>
+
+                                                <t t-if="doc.partner_shipping_street2">
+                                                    <span t-esc="doc.partner_shipping_street2"/><br/>
+                                                </t>
+
+                                                <t t-if="doc.partner_shipping_city">
+                                                    <span t-esc="doc.partner_shipping_city"/><br/>
+                                                </t>
+
+                                                <t t-if="doc.partner_shipping_state_id">
+                                                    <span t-esc="doc.partner_shipping_state_id.name"/>,
+                                                </t>
+
+                                                <t t-if="doc.partner_shipping_zip">
+                                                    <span t-esc="doc.partner_shipping_zip"/><br/>
+                                                </t>
+
+                                                <t t-if="doc.partner_shipping_country_id">
+                                                    <span t-esc="doc.partner_shipping_country_id.name"/><br/>
+                                                </t>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="font-size: 13px;border-bottom:0;">
+                                <div class="col-6">
+                                    <div style="border:1px solid #000;border-bottom:0; padding:6px;height:34px;">
+                                        <strong>POC :</strong> <t t-esc="doc.contact_id.name or ''"/>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div style="border:1px solid #000;border-left:0;border-bottom:0;padding:6px; height:34px;">
+                                        <strong>Tel :</strong> <t t-esc="doc.contact_id.phone or ''"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row border-top:0px;" style="font-size: 12px;">
+                                <table style="width:100%;border-top:0; border-collapse:collapse; font-size:12px;">
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Customer PO :</strong>
+                                            <t t-esc="doc.po_ref or ''"/>
+                                        </td>
+                                         <td style="border:1px solid #000;padding:6px;width:33.33%;">
+                                            <strong>SO No.:</strong>
+                                            <t t-esc="doc.our_so or ''"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>OUR COC No. :</strong>
+                                            <t t-esc="doc.coc_number or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                         <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Invoice Date :</strong>
+                                            <t t-if="doc.invoice_date">
+                                                <t t-esc="doc.invoice_date.strftime('%d-%m-%Y')"/>
+                                            </t>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Ship Date :</strong>
+                                            <t t-if="doc.delivery_date">
+                                                <t t-esc="doc.delivery_date.strftime('%d-%m-%Y')"/>
+                                            </t>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Currency :</strong> <t t-esc="doc.currency_id.name or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Due Date :</strong>
+                                            <t t-if="doc.invoice_date_due">
+                                                <t t-esc="doc.invoice_date_due.strftime('%d-%m-%Y')"/>
+                                            </t>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Ship Via :</strong>
+                                           <t t-esc="doc.carrier_id.name or ''"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>HS CODE :</strong> <t t-esc="doc.hs_code or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Payment Terms :</strong> <t t-esc="doc.invoice_payment_term_id.name or ''"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Tracking :</strong> <t t-esc="doc.tracking_number or ''"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                            <strong>Our Contact :</strong>
+                                            <t t-esc="doc.invoice_user_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" style="border:1px solid #000;border-top:0;border-bottom:0; padding:6px;width:100%;">
+                                            <strong>Incoterm :</strong>
+                                            <t t-if="doc.invoice_incoterm_id">
+                                                [<t t-esc="doc.invoice_incoterm_id.code"/>]
+                                                <t t-esc="doc.invoice_incoterm_id.name"/>
+                                             </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <!--line table-->
+                            <div class="row" style="font-size: 13px;">
+                                <t t-set="show_condition" t-value="any(line.condition for line in doc.invoice_line_ids)"/>
+                                <table class="table text-center" style="border-collapse:collapse; width:100%; border: 1px solid #000;border-top:0;font-size: 13px;">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Line</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">P/N &amp; Description</th>
+                                            <t t-if="show_condition">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">CND</th>
+                                            </t>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty Ordered</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty Shipped</th>
+<!--                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Unit Price</th>-->
+<!--                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Amount</th>-->
+                                        </tr>
+                                    </thead>
+                                    <tbody class="no-horizontal-border">
+                                        <t t-set="counter" t-value="0"/>
+                                        <t t-foreach="doc.invoice_line_ids" t-as="line" t-foreach-index="i">
+                                            <t t-set="counter" t-value="counter + 1"/>
+                                            <tr>
+                                                <td style="border: 1px solid #000; padding: 6px;text-align: center;"><t t-esc="counter"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;text-align: left !important;">
+                                                    <!-- Product / Description -->
+
+            <strong>
+                <t t-esc="line.product_id.display_name"/>
+            </strong><br/>
+
+                                                    <t t-if="line.pic_ticket_number">
+                                                        Pick Ticket / Packing Slip No.:
+                                                        <t t-esc="line.pic_ticket_number"/><br/>
+                                                    </t>
+
+                                                    <t t-if="line.product_id.country_of_origin_id">
+                                                        Country of Origin:
+                                                        <t t-esc="line.product_id.country_of_origin_id.name"/><br/>
+                                                    </t>
+
+                                                     <t t-if="line.product_id.hs_code">
+                                                        HS Code:
+                                                        <t t-esc="line.product_id.hs_code"/><br/>
+                                                    </t>
+
+                                                    <t t-if="line.tag_info">
+                                                        TAG Info:
+                                                        <t t-esc="line.tag_info"/><br/>
+                                                    </t>
+
+                                                    <t t-if="line.product_id.calibration_set">
+                                                        Calibration Set:
+                                                        <t t-esc="line.product_id.calibration_set"/><br/>
+                                                    </t>
+
+                                                    <t t-if="line.lot_ids">
+                                                        Serial Number:
+                                                        <t t-esc="', '.join(line.lot_ids.mapped('name'))"/><br/>
+                                                    </t>
+                                                    <t t-if="line.grn_ids">
+                                                        GRN:
+                                                        <t t-esc="', '.join(line.grn_ids.mapped('name'))"/><br/>
+                                                    </t>
+                                                     <t t-if="line.lot_number_ids">
+                                                        Lot Numbers:
+                                                        <t t-esc="', '.join(line.lot_number_ids.mapped('lot_number'))"/><br/>
+                                                    </t>
+                                                                <t t-set="desc"
+                   t-value="line.name.replace(line.product_id.display_name or '', '').strip()"/>
+            <t t-if="desc">
+                <div style="
+                    white-space: pre-wrap;
+                    font-family: inherit;
+                    background: transparent;
+                    border: none;
+                    line-height: 1.4;
+                ">
+        <t t-esc="desc"/>
+                </div>
+            </t>
+                                                </td>
+                                                <t t-if="show_condition">
+                                                    <td style="border: 1px solid #000; padding: 6px;text-align: center;">
+                                                        <t t-set="cond" t-value="line.condition or ''"/>
+                                                        <t t-esc="cond.upper()"/>
+                                                    </td>
+                                                </t>
+                                                <td style="border: 1px solid #000; padding: 6px;text-align: center;width:15%;"><t t-esc="fmt(line.qty_bid)"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;text-align: center;width:15%;"><t t-esc="fmt(line.quantity)"/><br/>
+                                                        Qty. Back:
+                                                        (<t t-esc="line.qty_back"/>)
+                                                </td>
+<!--                                                <td style="border: 1px solid #000; padding: 6px;text-align: center;"><span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>-->
+<!--                                                <td style="border: 1px solid #000; padding: 6px;text-align: center;"><span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>-->
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!--bottom part-->
+                            <div class="row" style="margin-top:2px;font-size: 14px;">
+                                <!-- Left side notes -->
+                                <div class="col-12">
+                                    <strong style="font-size:16px;text-decoration:underline;">Note:</strong> <br/><br/>
+                                    <p style="font-size:12px;">
+                                        We hereby certify, to the best of our knowledge, that the material fumished above conform in all respects to the current
+                                        applicable manufacturer specifications and meet the conditions of your purchase order. Applicable back-up certifications
+                                        are maintained on file at our place of business.<br/>
+                                        We hereby certify that the material referenced above are in accordance to your purchase order requirements,
+                                        and to the best of our knowledge were manufactured by the original equipment manufacturer or one of their authorized licensees.<br/>
+                                        We hereby certify that the material referenced above are, to the best of our knowledge, calibrated/tested/repaired in accordance with your Purchase Order, Instruments used in the calibration harve accuracies traceable to the NIST or equivalent National Stardards.
+                                    </p>
+                                </div>
+<!--                                <div class="col-4">-->
+<!--                                    <table style="width:100%; border-collapse:collapse; font-size:13px;text-align:right;">-->
+<!--                                        <tr>-->
+<!--                                            <td style="border:1px solid #000; padding:4px;"><strong>Sub Total</strong></td>-->
+<!--                                            <td style="border:1px solid #000; padding:4px; text-align:right;">-->
+<!--                                                <span t-field="doc.amount_untaxed" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+<!--                                        <tr>-->
+<!--                                            <td style="border:1px solid #000; padding:4px;"><strong>GST 9%</strong></td>-->
+<!--                                            <td style="border:1px solid #000; padding:4px; text-align:right;">-->
+<!--                                                <span t-field="doc.gst_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+<!--                                        <tr style="background-color:#f2f2f2;">-->
+<!--                                            <td style="border:1px solid #000; padding:4px;"><strong>Total</strong></td>-->
+<!--                                            <td style="border:1px solid #000; padding:4px; text-align:right;">-->
+<!--                                              <strong t-field="doc.amount_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+<!--                                    </table>-->
+<!--                                </div>-->
+                            </div>
+<!--                            <div class="footer">-->
+<!--                                <div style="width:200px; margin:50px auto 0; text-align:center;">-->
+<!--                                    <div style="border-top:1px solid #000;"></div>-->
+<!--                                    <div style="font-size:14px; margin-top:2px;">Signature of Person Making Document:</div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+                            <!--page dive-->
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <record id="report_coc_invoice_action_id" model="ir.actions.report">
+            <field name="name">Print COC</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_module.report_coc_invoice_view_id</field>
+            <field name="report_file">sale_module.report_coc_invoice_view_id</field>
+            <field name="print_report_name">'COC - %s' % (object.name or 'COC').replace('/','')</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="paperformat_id" ref="sale_module.paperformat_sale_module_custom_id"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+    </data>
+</odoo>

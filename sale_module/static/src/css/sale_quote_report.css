@@ -1,0 +1,57 @@
+.header h1 {
+    font-size: 40px;
+    font-weight: 900;
+    color: #E83638;
+}
+.p_logo {
+    width: 100px;
+    height: 100px;
+}
+.as_logo {
+    width: 10px;
+    height: 10px;
+}
+.border-black {
+    border: 2px solid black;
+}
+.border-b {
+border: 1px solid black;
+}
+.b-bottom {
+border-bottom:1px solid #000;
+}
+.company-info span {
+    font-size: 20px !important;
+    line-height: 1.2;
+}
+.customer-info p,
+.terms-info p {
+    font-size: 18px !important;
+    margin: 0;
+    line-height: 1.2;
+}
+/*decrease the height*/
+.table.no-horizontal-border td,
+.table.no-horizontal-border th {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+}
+/* Remove horizontal borders */
+.table.no-horizontal-border {
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+.table.no-horizontal-border,
+.table.no-horizontal-border tbody,
+.table.no-horizontal-border tr,
+.table.no-horizontal-border td {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+.table.no-horizontal-border tr:last-child td {
+  border-bottom: 1px solid #000 !important;
+}
+.o_body_html .header,
+.o_body_pdf.o_css_margins .header {
+    padding-top: 0mm !important;
+}

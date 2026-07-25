@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- COMMON HEADER TEMPLATE -->
+        <template id="report_common_header">
+            <div class="container header" style="margin">
+                <style>
+                    @font-face {
+                    font-family: 'AgathoBoldCAPS';
+                    font-weight: 900;
+                    src: url('/sale_module/static/src/css/Agatho_BoldCAPS.otf') format('opentype');
+                    }
+                </style>
+                <t t-set="doc_title" t-value="doc_title or 'Document'"/>
+                <div class="row" style="margin-bottom:0;">
+                    <div class="col-3">
+                        <img src="/sale_module/static/src/img/prime1.jpeg" style="width:95%;margin-top:-20px;margin-left:30px;"/>
+                    </div>
+<!--                    <div class="col-8 text-center company-info " style="margin-top:20px;">-->
+<!--                        <h1 style="font-family: AgathoBoldCAPS; text-transform: uppercase;margin-bottom:0;">PRIME AEROSPACE PTE LTD</h1>-->
+<!--                        <strong style="font-size:11px;line-height:2px;">11 Changi South Lane, #02-03 Onn Wah Building, Singapore 486154</strong>-->
+<!--                        <br/>-->
+<!--                        <strong style="font-size:11px;line-height:2px;">Tel: +65 65460533 CAGE Code: QB296</strong>-->
+<!--                        <br/>-->
+<!--                        <strong style="font-size:11px;line-height:2px;">GST REG: 200103550G E-mail: Quotes@prime-aerospace.com</strong>-->
+<!--                    </div>-->
+                    <div class="col-8 text-center company-info" style="font-size:11px;margin-top:20px;">
+                         <h1 style="font-family: AgathoBoldCAPS; text-transform: uppercase;margin-bottom:0;">PRIME AEROSPACE PTE LTD</h1>
+                            <strong>11 Changi South Lane, #02-03 Onn Wah Building, Singapore 486154<br/>
+                            Tel: +65 65460533 CAGE Code: QB296<br/>
+                           GST REG: 200103550G E-mail: Quotes@prime-aerospace.com<br/>
+                            </strong>
+                    </div>
+                    <div class="col-1"/>
+                </div>
+                <div class="row text-center" style="margin-top:-20px;">
+                    <h4 style="margin:0;padding:0">
+                        <strong> <t t-esc="doc_title"/></strong>
+                    </h4>
+                </div>
+<!--                <div class="row">-->
+<!--                    <div class="col-12 text-end">-->
+<!--                        <strong>Page</strong> <span class="page"/> / <span class="topage"/>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+            </div>
+
+            <div class="article o_report_layout_standard">
+                    <t t-out="0"/>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="footer" style="font-size: 13px; padding-top: 6px;">
+                    <div class="row" style="border-top: 1px solid #000; padding-top: 6px;">
+                        <!-- RIGHT: Page Number -->
+                        <div class="col-10"/>
+                        <div class="col-2 text-end">
+                            <strong>Page&#160;&#160; </strong><span class="page"/> / <span class="topage"/>
+                        </div>
+
+                    </div>
+                </div>
+        </template>
+
+        <template id="report_sale_quote_view_id" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+                <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.basic_layout">
+                        <div class="page">
+                            <div class="row">
+                                <t t-if="doc.state == 'sale'">
+                                    <t t-set="doc_title" t-value="'SALES ORDER ACKNOWLEDGEMENT'"/>
+                                </t>
+                                <t t-elif="doc.quote_type == 'parts'">
+                                    <t t-set="doc_title" t-value="'SALES QUOTATION'"/>
+                                </t>
+                                <t t-elif="doc.quote_type">
+                                    <t t-set="doc_title" t-value="doc.quote_type.upper() + ' QUOTATION'"/>
+                                </t>
+                                <t t-else="">
+                                    <t t-set="doc_title" t-value="'SALES QUOTATION'"/>
+                                </t>
+                                <t t-call="sale_module.report_common_header">
+                                    <t t-set="doc_title" t-value="doc_title"/>
+                                </t>
+                            </div>
+                            <div class="row mt-2" style="font-size: 14px;">
+                                <!-- Left side (Customer Info) -->
+                                <div class="col-5">
+                                    <div class="customer-info text-left">
+                                        <p>
+                                            <strong>For : Account No. <t t-esc="doc.partner_id.customer_code or ''"/>
+                                            </strong>
+                                        </p>
+<!--                                        <div t-if="doc.partner_id" name="partner_header">-->
+<!--                                            <address class="mb-0" t-field="doc.partner_id"-->
+<!--                                                     t-options='{"widget": "contact", "fields": ["address","name", "phone"], "no_marker": True, "phone_icons": True}'/>-->
+<!--                                        </div>-->
+                                        <div>
+                                            <strong t-esc="doc.partner_id.name"/><br/>
+
+                                            <t t-if="doc.street">
+                                                <span t-esc="doc.street"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.street2">
+                                                <span t-esc="doc.street2"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.city">
+                                                <span t-esc="doc.city"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.state_id">
+                                                <span t-esc="doc.state_id.name"/>,
+                                            </t>
+
+                                            <t t-if="doc.zip">
+                                                <span t-esc="doc.zip"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.country_id">
+                                                <span t-esc="doc.country_id.name"/>
+                                            </t>
+                                        </div>
+                                        <strong>Attn:&#160;<t t-esc="doc.contact_id.name or ''"/></strong>
+                                    </div>
+                                </div>
+                                <div class="col-3"/>
+                                <!-- Right side (Terms Info) -->
+<!--                                <div class="col-3" style="font-size: 14px;">-->
+<!--                                    <strong>-->
+<!--                                            <t t-if="doc.state == 'sale'">Sales Order No:</t>-->
+<!--                                            <t t-else="">-->
+<!--                                                <t t-if="doc.quote_type">-->
+<!--                                                    <t t-esc="doc.quote_type.capitalize()"/>-->
+<!--                                                    Quote No:-->
+<!--                                                </t>-->
+<!--                                                <t t-else="">Sales Quote No:</t>-->
+<!--                                            </t>-->
+<!--                                            :-->
+<!--                                    </strong>-->
+<!--                                    <t t-esc="doc.name"/><br/>-->
+<!--                                    <t t-if="doc.state == 'sale'">-->
+<!--                                        <span style="text-align:right !important;">Quote No. :<t t-esc="doc.quotation_id.name or ''"/></span><br/>-->
+<!--                                    </t>-->
+<!--                                    <t t-if="doc.state == 'sale' and doc.date_order">-->
+<!--                                        <span style="text-align:right !important;">Order Date :<t t-esc="doc.date_order.strftime('%d-%m-%Y') or ''"/></span><br/>-->
+<!--                                    </t>-->
+<!--                                    <t t-else="">-->
+<!--                                        <span style="text-align:right !important;">Quote Date :<t t-esc="doc.date_order.strftime('%d-%m-%Y') or ''"/></span><br/>-->
+<!--                                    </t>-->
+<!--                                    <t t-if="doc.state != 'sale'">-->
+<!--                                        <span style="text-align:right !important;">Valid Until :<t t-esc="doc.validity_date and doc.validity_date.strftime('%d-%m-%Y') or ''"/></span><br/>-->
+<!--                                    </t>-->
+<!--                                    <span style="text-align:right !important;">Currency :<t t-esc="doc.currency_id.name or ''"/></span><br/>-->
+<!--                                    <span style="text-align:right !important;">-->
+<!--                                        Incoterm :-->
+<!--                                        <t t-if="doc.incoterm">-->
+<!--                                            [<t t-esc="doc.incoterm.code"/>]-->
+<!--                                            <t t-esc="doc.incoterm.name"/>-->
+<!--                                        </t>-->
+<!--                                    </span>-->
+<!--                                    <br/>-->
+<!--                                    <t t-if="doc.state == 'sale'"><span style="text-align:right !important;">Customer PO No. :<t t-esc="doc.po_ref and doc.po_ref or ''"/></span><br/></t>-->
+<!--                                    <span style="text-align:right !important;">RFQ Ref :<t t-esc="doc.rfq and doc.rfq or ''"/></span><br/>-->
+<!--                                    <span style="text-align:right !important;">Payment Terms :<t t-esc="doc.payment_term_id.name or ''"/></span><br/>-->
+<!--&lt;!&ndash;                                    <t t-if="doc.state == 'sale'">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <span style="text-align:right !important;">Text1 :<t t-esc="doc.text1 and doc.text1 or ''"/></span><br/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <span style="text-align:right !important;">Text2 :<t t-esc="doc.text2 and doc.text2 or ''"/></span><br/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </t>&ndash;&gt;-->
+<!--                                </div>-->
+                                <div class="col-4" style="font-size:14px;">
+                                    <table style="width:100%; border-collapse:collapse;">
+
+                                        <tr style="border:0px solid white;">
+                                            <td style="width:40%;"><strong>
+                                                <t t-if="doc.state == 'sale'">Sales Order No</t>
+                                                <t t-else="">
+                                                    <t t-if="doc.quote_type">
+                                                        <t t-esc="doc.quote_type.capitalize()"/>
+                                                        Quote No
+                                                    </t>
+                                                    <t t-else="">Sales Quote No</t>
+                                                </t></strong></td>
+                                            <td style="width:8%; text-align:center;">:</td>
+                                            <td><t t-esc="doc.name"/></td>
+                                        </tr>
+
+                                        <tr style="border:0px solid white;" t-if="doc.state == 'sale'">
+                                            <td><strong>Quote No.</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td><t t-esc="doc.quotation_id.name"/></td>
+                                        </tr>
+
+                                        <t t-if="doc.state == 'sale' and doc.date_order">
+                                            <tr style="border:0px solid white;">
+                                                <td><strong>Order Date</strong></td>
+                                                <td style="text-align:center;">:</td>
+                                                <td><t t-esc="doc.date_order.strftime('%d-%m-%Y')"/></td>
+                                            </tr>
+                                        </t>
+                                        <t t-else="">
+                                            <tr style="border:0px solid white;">
+                                                <td><strong>Quote Date</strong></td>
+                                                <td style="text-align:center;">:</td>
+                                                <td><t t-esc="doc.date_order.strftime('%d-%m-%Y')"/></td>
+                                            </tr>
+                                        </t>
+
+                                        <tr style="border:0px solid white;" t-if="doc.state != 'sale'">
+                                            <td><strong>Valid Until</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td><t t-esc="doc.validity_date.strftime('%d-%m-%Y')"/></td>
+                                        </tr>
+
+                                        <tr style="border:0px solid white;">
+                                            <td><strong>Currency</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td><t t-esc="doc.currency_id.name"/></td>
+                                        </tr>
+
+                                        <tr style="border:0px solid white;" t-if="doc.state == 'sale'">
+                                            <td><strong>Customer Po No</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td><t t-esc="doc.po_ref"/></td>
+                                        </tr>
+
+                                        <tr style="border:0px solid white;">
+                                            <td><strong>RFQ Ref</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td><t t-esc="doc.rfq or ''"/></td>
+                                        </tr>
+
+                                        <tr style="border:0px solid white;">
+                                            <td><strong>Payment Terms</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td><t t-esc="doc.payment_term_id.name"/></td>
+                                        </tr>
+
+                                        <tr style="border:0px solid white;">
+                                            <td><strong>Incoterm</strong></td>
+                                            <td style="text-align:center;">:</td>
+                                            <td>
+                                                <t t-if="doc.incoterm">
+<!--                                                    [<t t-esc="doc.incoterm.code"/>]-->
+                                                    <t t-esc="doc.incoterm.name"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+
+                                    </table>
+                                </div>
+                            </div>
+                            <!--line table-->
+                            <t t-set="fmt" t-value="lambda n: '{:,.2f}'.format(n or 0.0)"/>
+                            <div class="row">
+                                <t t-set="show_bid_qty"
+                                   t-value="any(line.qty_bid and line.qty_bid > 0 for line in doc.order_line)"/>
+                                <t t-set="show_price_unit"
+                                   t-value="any(line.price_unit and line.price_unit > 0 for line in doc.order_line)"/>
+                                <t t-set="show_condition" t-value="any(line.condition for line in doc.order_line)"/>
+                                <t t-set="show_service_type"
+                                   t-value="any(line.service_type for line in doc.order_line)"/>
+                                <t t-set="show_serial_no" t-value="any(line.serial_no for line in doc.order_line)"/>
+                                <t t-set="show_date_start" t-value="any(line.date_start for line in doc.order_line)"/>
+                                <t t-set="show_date_end" t-value="any(line.date_end for line in doc.order_line)"/>
+                                <t t-set="show_leadtime" t-value="any(line.leadtime_id for line in doc.order_line)"/>
+                                <table class="table text-center mt16" style="border-collapse:collapse; width:100%; border: 1px solid #000;font-size: 13px;">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Line</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">P/N &amp; Description</th>
+                                            <t t-if="doc.quote_type in ['repair'] and show_serial_no">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Serial No</th>
+                                            </t>
+                                            <t t-if="show_condition">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">CND</th>
+                                            </t>
+                                            <t t-if="doc.quote_type not in ['loan','repair'] and doc.state != 'sale'">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty Reqd.</th>
+                                            </t>
+                                            <t t-elif="doc.quote_type in ['loan','repair'] and doc.state != 'sale'">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty.</th>
+                                            </t>
+                                            <t t-else="">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty Ordered</th>
+                                            </t>
+                                            <t t-if="show_bid_qty and doc.quote_type not in ['loan','repair'] and doc.state != 'sale'">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty Bid</th>
+                                            </t>
+                                            <t t-if="show_service_type">
+                                                <t t-if="doc.quote_type == 'repair'">
+                                                    <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Service Type</th>
+                                                </t>
+                                            </t>
+                                            <t t-if="doc.quote_type == 'loan'">
+                                                <t t-if="show_date_start">
+                                                    <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;width:10%;">Start Date</th>
+                                                </t>
+                                                <t t-if="show_date_end">
+                                                    <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;width:10%;">End Date</th>
+                                                </t>
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Total Days</th>
+                                            </t>
+                                            <t t-if="doc.quote_type not in ['repair']">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">UOM</th>
+                                            </t>
+                                            <t t-if="show_leadtime">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Lead Time</th>
+                                            </t>
+                                            <t t-if="show_price_unit">
+                                                <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Unit Price</th>
+                                            </t>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    <t t-foreach="doc.order_line" t-as="line" t-foreach-index="i">
+                                        <tr>
+                                            <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.line_no"/></td>
+                                            <td style="border: 1px solid #000; padding: 6px; text-align:left !important;">
+                                                <t t-if="line.product_id.code"><strong><t t-esc="line.product_id.code"/></strong>&#160;&#160;</t>
+                                                <strong><t t-esc="line.product_id.name"/></strong><br/>
+
+<!--                                                <t t-if="line.name">-->
+<!--                                                    <t t-esc="line.name.replace(line.product_id.display_name or '', '').strip()"/><br/>-->
+<!--                                                </t>-->
+                                                <t t-if="line.product_id.hs_code">
+                                                    HS Code:
+                                                    <t t-esc="line.product_id.hs_code"/><br/>
+                                                </t>
+                                                <t t-if="line.tag_info">
+                                                    Tag Info: <t t-esc="line.tag_info"/><br/>
+                                                </t>
+                                                <t t-if="line.remarks">
+                                                    <t t-esc="line.remarks"/><br/>
+                                                </t>
+                                                    <t t-set="desc"
+           t-value="line.name.replace(line.product_id.display_name or '', '').strip()"/>
+    <t t-if="desc">
+        <div style="
+            white-space: pre-wrap;
+            font-family: inherit;
+            background: transparent;
+            border: none;
+            line-height: 1.4;
+        ">
+<t t-esc="desc"/>
+        </div>
+    </t>
+                                                <t t-if="doc.state != 'sale'">
+                                                    <t t-if="line.product_uom_qty &lt; line.qty_bid">
+                                                        <span style="color:red !important;font-size:10px; display:block;">
+                                                            ⚠️ Bid Qty is less than Required Qty
+                                                        </span>
+                                                    </t>
+                                                    <t t-elif="line.product_uom_qty &gt; line.qty_bid">
+                                                        <span style="color:red !important;font-size:10px; display:block;">
+                                                            ⚠️ Bid Qty is greater than Required Qty
+                                                        </span>
+                                                    </t>
+<!--                                                    <t t-elif="line.qty_bid == line.product_uom_qty">-->
+<!--                                                        <span style="color:red !important;font-size:10px; display:block;">-->
+<!--                                                            ⚠️ Bid Qty and Required Qty is same-->
+<!--                                                        </span>-->
+<!--                                                    </t>-->
+                                                </t>
+                                            </td>
+                                            <t t-if="doc.quote_type in ['repair'] and show_serial_no">
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.serial_no or ''"/></td>
+                                            </t>
+                                            <t t-if="show_condition">
+                                                <td style="border: 1px solid #000; padding: 6px;">
+                                                    <t t-if="line.condition"><t t-esc="line.condition.upper()"/></t>
+                                                </td>
+                                            </t>
+                                            <t t-if="doc.quote_type not in ['loan','repair'] and doc.state != 'sale'">
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="fmt(line.qty_bid)"/></td>
+                                            </t>
+                                            <td style="border: 1px solid #000; padding: 6px;"><t t-esc="fmt(line.product_uom_qty)"/></td>
+                                            <t t-if="show_service_type">
+                                                <t t-if="doc.quote_type == 'repair'">
+                                                    <td style="border: 1px solid #000; padding: 6px;">
+                                                        <t t-if="line.service_type">
+                                                            <t t-esc="dict(line.fields_get(allfields=['service_type'])['service_type']['selection'])[line.service_type]"/>
+                                                        </t>
+                                                    </td>
+                                                </t>
+                                            </t>
+                                            <t t-if="doc.quote_type == 'loan'">
+                                                <t t-if="show_date_start">
+                                                    <td style="border: 1px solid #000; padding: 6px;">
+                                                        <t t-esc="line.date_start and line.date_start.strftime('%d %b %y').upper() or ''"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="show_date_end">
+                                                    <td style="border: 1px solid #000; padding: 6px;">
+                                                        <t t-esc="line.date_end and line.date_end.strftime('%d %b %y').upper() or ''"/>
+                                                    </td>
+                                                </t>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.total_days or ''"/></td>
+                                            </t>
+                                            <t t-if="doc.quote_type not in ['repair']">
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.product_uom_id.name"/></td>
+                                            </t>
+                                            <t t-if="show_leadtime">
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.leadtime_id.name or ''"/></td>
+                                            </t>
+                                            <t t-if="show_price_unit">
+                                                <td style="border: 1px solid #000; padding: 6px; text-align:center;">
+                                                    <span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </td>
+                                            </t>
+                                            <td style="border: 1px solid #000; padding: 6px; text-align:center;">
+                                                <span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            </div>
+                            <div class="row" style="page-break-inside: avoid;">
+                                <!-- Left side notes -->
+                                <div class="col-9">
+                                    <t t-if="doc.quote_type in ['loan']">
+                                        <div style="font-size:11px;">
+                                            <t t-if="doc.quote_type == 'loan'" style="font-size:11px;"><strong>Note:&#160; <t t-esc="doc.loan_note"/> </strong><br/></t>
+                                            <br/>
+                                            <strong style="font-size:16px;text-decoration:underline;">Terms &amp; Conditions</strong><br/>
+                                            <t t-if="doc.note">
+                                                <div style="font-size:11px !important;">
+                                                    <t t-esc="doc.note"/>
+                                                </div>
+                                            </t>
+                                            All materials quoted are subject to prior Loan/Sale.<br/>
+                                            50% cancellation charges will apply for cancellation for order cancellations.<br/>
+                                            All Bank charges are to be borne by customer am we should receive the nett amount.<br/>
+                                            Tool loan period is defined as the Starting day is the date of collection to day of return to Prime Aerospace, Return date must be the day that Prime Aerospace receive the tool.<br/>
+                                            All loan period extension is subject for approval. Any tools not received by return date will without prior extension will automatically incur late penalty charges as per the loan agreement. <br/>
+                                            Prime Aerospace reserves the right to recall loaned tools when the agreed loan period has been exceeded<br/>
+                                            Customer must sign loan agreement prior to collection of the loan items.<br/>
+                                            <p style="margin-top:5px;margin-bottom:10px;">Please contact us for our complete Terms &amp;
+                                                Conditions.
+                                            </p>
+                                            <strong style="font-family:Verdana; text-decoration:underline; margin-bottom:10px; font-size:13px;margin-top: 20px;">
+                                                Sales Team
+                                            </strong>
+                                            <br/><br/>
+                                            <span style="font-size:13px;">Sales Person: &#160;<t
+                                                    t-esc="doc.user_id.name or 'Sales Person'"/>
+                                            </span>
+                                        </div>
+                                    </t>
+                                     <t t-elif="doc.quote_type in ['repair']">
+                                          <div style="font-size:11px;">
+                                             <strong style="font-size:16px;text-decoration:underline;">Terms &amp; Conditions</strong><br/>
+                                                    <t t-if="doc.note">
+                                                        <div style="font-size:11px !important;">
+                                                            <t t-esc="doc.note"/>
+                                                        </div>
+                                                    </t>
+                                                Lead time at time of quote, may differ from lead time at order placement and is strictly subjective to spare part availability and prior sales.<br/>
+                                                All repair and modification orders once accepted are non-cancellable and non-returnable. <br/>
+                                                Prices quoted are unit prices, unless otherwise noted, and are strictly valid only for the quantities mentioned.<br/>
+                                                Any additional defects discovered during the repair process shall be updated to the customer and shall be chargeable in accordance with the additional work-scope.<br/>
+                                                In-case of customer not proceeding with repair or modification works, an inspection fee may be applicable on a case to case basis.<br/>
+                                                Should an item be declared Beyond Economical Repair (BER), additional charges for repair or scrapping may be applicable.<br/>
+                                                All repairs, modifications and upgrades are carried out in accordance with the customer request, customer purchase order and any technical specification or equivalent as may be stated in these documents.<br/>
+                                                Additional charge of USD 250.00 for weekday AOG and USD 350.00 for weekend and public holiday AOG collection and deliveries.<br/>
+                                                All bank charges are to be borne by customer. We should receive the net amount. <br/>
+                                                Acceptance of any quotations and placement of order, is indicative of acceptance of Prime Aerospace Pte Ltd's terms and conditions in full.<br/>
+                                                E. &amp; O. E.<br/>
+                                                <p style="margin-top:5px;margin-bottom:10px;">Please contact us for our complete Terms &amp;
+                                                    Conditions.
+                                                </p>
+                                                <strong style="font-family:Verdana; text-decoration:underline; margin-bottom:10px; font-size:13px;margin-top: 25px;">
+                                                    Sales Team
+                                                </strong>
+                                                <br/><br/>
+                                                <span style="font-size:13px;">Sales Person: &#160;<t
+                                                        t-esc="doc.user_id.name or 'Sales Person'"/>
+                                                </span>
+                                          </div>
+                                     </t>
+                                    <t t-else="">
+                                        <div style="font-size:11px;">
+                                             <strong style="font-size:16px;text-decoration:underline;">Terms &amp; Conditions</strong><br/>
+                                                <t t-if="doc.note">
+                                                    <div style="font-size:11px !important;">
+                                                        <t t-esc="doc.note"/>
+                                                    </div>
+                                                </t>
+                                            All items quoted are strictly subject to prior sales<br/>
+                                            All pricing quoted is strictly quantity sensitive<br/>
+                                            Order once accepted as per our terms &amp; conditions is non-cancellable and non-returnable
+                                            <br/>
+                                            Prices quoted are unit prices, unless otherwise noted, and are valid for the
+                                                quantities mentioned.
+                                            <br/>
+                                            All material quoted are strictly subject to Prior Sales.<br/>
+                                            25% Restocking fee will be applicable, for order cancellations.<br/>
+                                            Additional charge of USD250.00 for weekday AOGs and USD350.00 for weekend
+                                                and public holiday AOGs.
+                                            <br/>
+                                            All bank charges are to be borne by customer. We should receive the net amount.
+                                            <br/>
+                                            E. &amp; O. E.<br/>
+                                            <p style="margin-top:5px;margin-bottom:10px;">Please contact us for our complete Terms &amp;
+                                                Conditions.
+                                            </p>
+                                            <strong style="font-family:Verdana; text-decoration:underline; margin-bottom:10px; font-size:13px;margin-top: 25px;">
+                                                Sales Team
+                                            </strong>
+                                            <br/><br/>
+                                            <span style="font-size:13px;">Sales Person: &#160;<t
+                                                    t-esc="doc.user_id.name or 'Sales Person'"/>
+                                            </span>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="col-3" style="text-align: right;">
+                                    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                                        <t t-if="doc.amount_untaxed and doc.amount_untaxed > 0">
+                                            <tr>
+                                                <td style="border:1px solid #000; padding:4px;">
+                                                    <strong>Amount</strong>
+                                                </td>
+                                                <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                    <span t-field="doc.amount_untaxed" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="doc.misc_charges and doc.misc_charges > 0">
+                                            <tr>
+                                                <td style="border:1px solid #000; padding:4px;text-align:right;">
+                                                    <strong>Misc Charges</strong>
+                                                </td>
+                                                <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                    <span t-field="doc.misc_charges" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="doc.freight_charges and doc.freight_charges > 0">
+                                            <tr>
+                                                <td style="border:1px solid #000; padding:4px;text-align:right;">
+                                                    <strong>Freight Charges</strong>
+                                                </td>
+                                                <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                    <span t-field="doc.freight_charges" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="doc.aog_charges and doc.aog_charges > 0">
+                                            <tr>
+                                                <td style="border:1px solid #000; padding:4px;text-align:right;">
+                                                    <strong>AOG Charges</strong>
+                                                </td>
+                                                <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                    <span t-field="doc.aog_charges" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td style="border:1px solid #000; padding:4px;text-align:right;">
+                                                <strong>Sub Total</strong>
+                                            </td>
+                                            <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                <span t-field="doc.amount_subtotal" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                        <t>
+                                            <tr>
+                                                <td style="border:1px solid #000; padding:4px;text-align:right;">
+                                                    <strong>GST 9%</strong>
+                                                </td>
+                                                <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                    <span t-out="doc.gst_amount or 0.00" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <tr style="background-color:#f2f2f2;">
+                                            <td style="border:1px solid #000; padding:4px;text-align:right;">
+                                                <strong>Total</strong>
+                                            </td>
+                                            <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                <strong t-field="doc.amount_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+<!--                            <div class="row" style="margin-top:1px;page-break-inside: avoid;font-size: 14px;">-->
+<!--                                &lt;!&ndash; Left side notes &ndash;&gt;-->
+<!--                            </div>-->
+                        </div>
+                    </t>
+                </t>
+            </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lead_time_option,lead_time_option.lead_time_option,model_lead_time_option,base.group_user,1,1,1,1
+sale_module.access_grn_number,access_grn_number,sale_module.model_grn_number,base.group_user,1,1,1,1
+sale_module.access_lot_number,access_lot_number,sale_module.model_lot_number,base.group_user,1,1,1,1
+sale_module.access_weight_uom,access_weight_uom,sale_module.model_weight_uom,base.group_user,1,1,1,1

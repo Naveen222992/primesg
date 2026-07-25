@@ -1,0 +1,155 @@
+<odoo>
+    <data>
+        <record id="purchase_order_inherit_form_view" model="ir.ui.view">
+            <field name="name">purchase.order.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_order']" position="after">
+                    <field name="gst_percent" invisible="state != 'purchase'"/>
+                </xpath>
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="carrier_id"/>
+                    <field name="po_rfq_id" invisible="not po_rfq_id"/>
+                    <field name="quote_ref" placeholder="Supplier Quote Ref"/>
+                    <field name="ship_date"/>
+                </xpath>
+                <xpath expr="//field[@name='tax_totals']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="before">
+                    <field name="date_order" string="RFQ Date" invisible="state == 'purchase'"/>
+                    <field name="date_order" string="Date" invisible="state != 'purchase'"/>
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='date_planned']" position="attributes">
+                    <attribute name="string">Due Date</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='currency_id']" position="attributes">
+                    <attribute name="invisible">state != 'purchase'</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='tax_totals']" position="after">
+                    <div class="oe_subtotal_footer oe_right" invisible="state != 'purchase'">
+                        <div class="oe_subtotal_footer_separator oe_inline">
+                            <group name="extra_charges" class="oe_subtotal_footer">
+                                <field name="amount_untaxed" string="Amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                <field name="misc_charges"  widget="float" />
+                                <field name="freight_charges" widget="float"/>
+                                <field name="aog_charges" widget="float"/>
+                                <field name="amount_subtotal" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                <field name="gst_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                <field name="amount_total" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            </group>
+                        </div>
+                    </div>
+
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="before">
+                    <field name="condition"/>
+                    <field name="leadtime_id" column_invisible="1"/>
+                </xpath>
+                 <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal']" position="after">
+                    <field name="remarks"/>
+                </xpath>
+
+                 <xpath expr="//field[@name='order_line']//field[@name='product_id']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+
+                 <xpath expr="//field[@name='order_line']//field[@name='name']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='effective_date']" position="after">
+                    <field name="text1" invisible="state == 'purchase'"/>
+                    <field name="text2" invisible="state == 'purchase'"/>
+                    <field name="our_ref"/>
+                </xpath>
+
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="digits">[16, 2]</attribute>
+                    <attribute name="column_invisible">parent.state != 'purchase'</attribute>
+                </xpath>
+
+               <xpath expr="//field[@name='tax_ids']" position="attributes">
+<!--                    <attribute name="digits">[16, 2]</attribute>-->
+                    <attribute name="column_invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='price_subtotal']" position="attributes">
+                    <attribute name="digits">[16, 2]</attribute>
+                    <attribute name="column_invisible">parent.state != 'purchase'</attribute>
+                </xpath>
+
+                <xpath expr="//list/control/create[@name='add_section_control']" position="replace"/>
+
+                <xpath expr="//list/control/create[@name='add_note_control']" position="replace"/>
+
+                <xpath expr="//list/control/button[@name='action_add_from_catalog']" position="replace"/>
+
+
+                <xpath expr="//button[@name='print_quotation']" position="before">
+                    <button name="button_quotation_confirm" type="object" string="Confirm" invisible="is_create_po or state == 'purchase'" class="oe_highlight" data-hotkey="q"/>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+                   <label for="street" string="Address"/>
+                    <div class="o_address_format">
+                        <field name="street" placeholder="Street..." class="o_address_street"/>
+                        <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                        <field name="city" placeholder="City" class="o_address_city"/>
+                        <field name="state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'/>
+                        <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                        <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                    </div>
+                    <label for="ship_partner_id" string="Ship To" context="{'default_parent_id': partner_id,'default_type': 'delivery'}" options="{'no_quick_create': True}"/>
+                    <div class="o_address_format">
+                        <field name="partner_ship_partner_id" invisible="1"/>
+                        <field name="ship_partner_id" domain="[
+           '|', ('id', '=', partner_id),
+           '|', '&amp;', ('parent_id', '=', partner_id), ('type', '=', 'delivery'),
+           '|', ('id', '=', partner_ship_partner_id),
+                ('id', '=', company_partner_id)
+       ]" placeholder="e.g. Brandon Freeman"/>
+                        <field name="ship_street" placeholder="Street..." class="o_address_street"/>
+                        <field name="ship_street2" placeholder="Street 2..." class="o_address_street"/>
+                        <field name="ship_city" placeholder="City" class="o_address_city"/>
+                        <field name="ship_state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'/>
+                        <field name="ship_zip" placeholder="ZIP" class="o_address_zip"/>
+                        <field name="ship_country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                    </div>
+                </xpath>
+
+               <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_open_rfq" type="object" class="oe_stat_button" string="RFQ" icon="fa-file-text-o" invisible="not po_rfq_id and state != 'purchase'"/>
+<!--                        <field name="po_rfq_id" widget="statinfo" string="RFQ"/>-->
+               </xpath>
+
+                <xpath expr="//field[@name='tax_totals']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+
+                 <xpath expr="//field[@name='currency_id']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="purchase.purchase_rfq" model="ir.actions.act_window">
+            <field name="domain">['|', ('state', 'in', ['draft', 'sent']),('is_rfq_cancel', '=', True)]</field>
+        </record>
+
+        <record id="purchase.purchase_form_action" model="ir.actions.act_window">
+            <field name="domain">['|',('state', 'in', ['purchase', 'waiting_head_approval', 'head_approved']),('is_purchase_order_cancel', '=', True)]</field>
+            <field name="context">{'default_is_create_direct_po': True}</field>
+        </record>
+    </data>
+</odoo>

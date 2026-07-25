@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_delivery_note_view_id">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.basic_layout">
+                        <div class="page">
+                            <t t-call="sale_module.report_common_header">
+                                <t t-set="doc_title" t-value="'DELIVERY NOTE'"/>
+                            </t>
+                            <!-- Define formatter -->
+                            <t t-set="fmt" t-value="lambda n: '{:,.2f}'.format(n or 0.0)"/>
+                            <!--upper boxes-->
+                            <div class="row mt-2" style="margin-top:15px; margin-left:0; margin-right:0;font-size:13px;">
+                                <!-- LEFT BLOCK -->
+                                <div class="col-6" style="padding:0; border-right:1px solid #000;">
+                                    <div style="background:#f0f0f0; padding:8px; border-top:1px solid #000; border-left:1px solid #000; border-bottom:1px solid #000;">
+                                        <strong>OUR Invoice :
+                                            <t t-if="doc.invoice_id">
+                                                <t t-esc="doc.invoice_id.name"/>
+                                            </t>
+                                        </strong>
+                                    </div>
+<!--                                    <div style="padding:8px; border-left:1px solid #000; border-bottom:1px solid #000;">-->
+<!--                                        <strong>Bill To:</strong>-->
+<!--                                    </div>-->
+<!--                                    <div style="padding:8px; border-left:1px solid #000; border-bottom:1px solid #000;">-->
+<!--&lt;!&ndash;                                        <address class="mb-0" t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address","name"]}'/>&ndash;&gt;-->
+<!--                                        <div>-->
+<!--                                            <span t-esc="doc.partner_id.name"/><br/>-->
+
+<!--                                            <t t-if="doc.street">-->
+<!--                                                <span t-esc="doc.street"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.street2">-->
+<!--                                                <span t-esc="doc.street2"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.city">-->
+<!--                                                <span t-esc="doc.city"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.state_id">-->
+<!--                                                <span t-esc="doc.state_id.name"/>,-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.zip">-->
+<!--                                                <span t-esc="doc.zip"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.country_id">-->
+<!--                                                <span t-esc="doc.country_id.name"/>-->
+<!--                                            </t>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                </div>
+                                <!-- RIGHT BLOCK -->
+                                <div class="col-6" style="padding:0;">
+                                    <div style="background:#f0f0f0; padding:8px; border-top:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">
+                                        <strong>YOUR P.O : <t t-esc="doc.po_ref"/> </strong>
+                                    </div>
+<!--                                    <div style="padding:8px; border-right:1px solid #000; border-bottom:1px solid #000;">-->
+<!--                                        <strong>Ship To:</strong>-->
+<!--                                    </div>-->
+<!--                                    <div style="padding:8px; border-right:1px solid #000; border-bottom:1px solid #000;">-->
+<!--&lt;!&ndash;                                        <address class="mb-0" t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address","name"]}'/>&ndash;&gt;-->
+<!--                                        <div>-->
+<!--                                            <span t-esc="doc.partner_id.name"/><br/>-->
+
+<!--                                            <t t-if="doc.street">-->
+<!--                                                <span t-esc="doc.street"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.street2">-->
+<!--                                                <span t-esc="doc.street2"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.city">-->
+<!--                                                <span t-esc="doc.city"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.state_id">-->
+<!--                                                <span t-esc="doc.state_id.name"/>,-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.zip">-->
+<!--                                                <span t-esc="doc.zip"/><br/>-->
+<!--                                            </t>-->
+
+<!--                                            <t t-if="doc.country_id">-->
+<!--                                                <span t-esc="doc.country_id.name"/>-->
+<!--                                            </t>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top:0px; margin-left:0; margin-right:0;font-size:13px;">
+                                <!-- RIGHT BLOCK -->
+                                <div class="col-12">
+                                    <div style="padding:8px; border-right:1px solid #000;border-left:1px solid #000; border-bottom:1px solid #000;background:#f0f0f0;">
+                                        <strong>Delivery No:
+                                            <t t-if="doc.name">
+                                                <t t-esc="doc.name"/>
+                                            </t>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top:0px; margin-left:0; margin-right:0;font-size:13px;">
+                                <!-- RIGHT BLOCK -->
+                                <div class="col-12" style="padding:0;">
+                                    <div style="padding:8px; border-right:1px solid #000;border-left:1px solid #000; border-bottom:1px solid #000;">
+                                        <strong>Ship To:</strong>
+                                    </div>
+                                    <div style="padding:8px; border-right:1px solid #000;border-left:1px solid #000; border-bottom:0;">
+<!--&lt;!&ndash;                                        <address class="mb-0" t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address","name"]}'/>&ndash;&gt;-->
+                                        <div>
+                                            <span t-esc="doc.partner_id.name"/><br/>
+
+                                            <t t-if="doc.street">
+                                                <span t-esc="doc.street"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.street2">
+                                                <span t-esc="doc.street2"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.city">
+                                                <span t-esc="doc.city"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.state_id">
+                                                <span t-esc="doc.state_id.name"/>,
+                                            </t>
+
+                                            <t t-if="doc.zip">
+                                                <span t-esc="doc.zip"/><br/>
+                                            </t>
+
+                                            <t t-if="doc.country_id">
+                                                <span t-esc="doc.country_id.name"/>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="font-size: 13px;border-bottom:0;">
+                                <div class="col-6">
+                                    <div style="border:1px solid #000;border-bottom:0; padding:6px;height:34px;">
+                                        <strong>POC :</strong> <t t-esc="doc.sale_id.contact_id.name or ''"/>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div style="border:1px solid #000;border-left:0;border-bottom:0;padding:6px; height:34px;">
+                                        <strong>Tel :</strong> <t t-esc="doc.sale_id.contact_id.phone or ''"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row border-top:0px;" style="font-size: 12px;">
+                                  <table style="width:100%;border-top:0;border-bottom:0px; border-collapse:collapse; font-size:12px;">
+                                      <tr>
+                                          <td style="border:1px solid #000;padding:6px;width:33.33%;">
+                                              <strong>Ship Date:</strong>
+                                              <t t-if="doc.scheduled_date"><t t-esc="doc.scheduled_date.strftime('%d-%m-%Y')"/></t>
+                                          </td>
+                                          <td style="border:1px solid #000;padding:6px;width:33.33%;">
+                                              <strong>HS Code:</strong>
+                                              <t t-esc="doc.hs_code or ''"/>
+                                          </td>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>No. of Packages:</strong>
+                                              <t t-esc="doc.number_of_package or ''"/>
+                                          </td>
+                                      </tr>
+                                      <tr>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>Ship Via :</strong>
+                                             <t t-esc="doc.carrier_id.name or ''"/>
+                                          </td>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>Tracking :</strong>
+                                              <t t-esc="doc.carrier_tracking_ref"/>
+                                          </td>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>Total Net Weight :</strong>
+                                               <t t-esc="doc.total_net_weight or ''"/>&#160;&#160;<t t-esc="doc.weight_unit_id.name or ''"/>
+                                          </td>
+                                      </tr>
+                                      <tr>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>Currency :</strong>
+                                              <t t-esc="doc.sale_id.currency_id.name"/>
+                                          </td>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>Payment Terms :</strong> <t t-esc="doc.sale_id.payment_term_id.name or ''"/>
+                                          </td>
+                                          <td style="border:1px solid #000; padding:6px;width:33.33%;">
+                                              <strong>Total Gross Weight :</strong> <t t-esc="doc.total_gross_weight or ''"/>&#160;&#160;<t t-esc="doc.weight_unit_id.name or ''"/>
+                                          </td>
+                                      </tr>
+                                      <tr>
+                                          <td style="border:1px solid #000; padding:6px;border-bottom:0;width:33.33%;">
+                                              <strong>Our Contact :</strong>
+                                              <t t-esc="doc.user_id.name or ''"/>
+                                          </td>
+                                          <td colspan="2" style="border:1px solid #000;border-top:0;border-bottom:0; padding:6px;width:100%;">
+                                               <strong>Incoterm :</strong>
+                                               <t t-if="doc.sale_id.incoterm">
+                                                  [<t t-esc="doc.sale_id.incoterm.code"/>]
+                                                  <t t-esc="doc.sale_id.incoterm.name"/>
+                                               </t>
+                                          </td>
+                                      </tr>
+                                  </table>
+                                </div>
+                            <!-- line table-->
+                            <div class="row">
+                                <table class="table text-center" style="border-collapse:collapse; width:100%; border: 1px solid #000;border-top:0;font-size: 13px;">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Line</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">P/N &amp; Description</th>
+<!--                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">CND</th>-->
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Qty Shipped</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">UOM</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Dimensions</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Net Weight</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Gross Weight</th>
+                                            <th class="text-center" style="border: 1px solid #000; padding: 8px; background-color: #f2f2f2;">Weight Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="counter" t-value="0"/>
+                                        <t t-foreach="doc.move_ids" t-as="line">
+                                            <t t-set="counter" t-value="counter + 1"/>
+                                            <tr>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="counter"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;text-align:left !important;">
+                                                <t t-if="line.product_id.code"> <strong><t t-esc="line.product_id.code"/></strong>&#160;&#160; - &#160;&#160;</t>
+                                                    <t t-esc="line.product_id.name"/>
+                                                    <br/>
+                                                    <t t-if="line.location_id"> <span>Warehouse Location: <t t-esc="line.location_id.complete_name or ''"/></span><br/></t>
+                                                    <t t-if="line.product_id.hs_code"><span>HS Code: <t t-esc="line.product_id.hs_code or ''"/></span><br/></t>
+                                                    <t t-if="line.product_id.country_of_origin"><span>Country of Origin: <t t-esc="line.product_id.country_of_origin.name or ''"/></span><br/></t>
+                                                    <t t-if="line.product_id.hs_code">
+                                                        HS Code:
+                                                        <t t-esc="line.product_id.hs_code"/><br/>
+                                                    </t>
+                                                    <t t-if="line.tag_info">
+                                                        Tag Info: <t t-esc="line.tag_info"/><br/>
+                                                    </t>
+                                                    <t t-if="line.remark">
+                                                        Remark: <t t-esc="line.remark"/><br/>
+                                                    </t>
+                                                    <t t-if="line.lot_ids">
+                                                        <span>Serial Number:</span>
+                                                        <t t-esc="', '.join(line.lot_ids.mapped('name'))"/><br/>
+                                                    </t>
+                                                    <t t-if="line.grn_ids">
+                                                        <span>GRN Number:</span>
+                                                        <t t-esc="', '.join(line.grn_ids.mapped('name'))"/><br/>
+                                                    </t>
+                                                    <t t-if="line.lot_number_ids">
+                                                        <span>Lot Number:</span>
+                                                        <t t-esc="', '.join(line.lot_number_ids.mapped('lot_number'))"/><br/>
+                                                    </t>
+                                                </td>
+<!--                                                <td style="border: 1px solid #000; padding: 6px;"></td>-->
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="fmt(line.quantity or 0.00)"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.product_uom.name"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.dimensions or ''"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="fmt(line.net_weight or 0.00)"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="fmt(line.gross_weight or 0.00)"/></td>
+                                                <td style="border: 1px solid #000; padding: 6px;"><t t-esc="line.weight_unit_id.name"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="row" style="width:100%; border:1px solid #000; margin-top:20px; font-size:13px;padding:5">
+                                <!-- LEFT BLOCK -->
+                                <div class="col-8" style="padding:0; border-right:1px solid #000;padding:5px">
+                                    <strong style="text-decoration: underline;">Terms &amp; Conditions</strong><br/>
+                                    All Claims for discrepancies must be filed within seven (7) days from receipt of shipment.<br/>
+                                    <div style="margin-top:60px;">
+                                        <div style="border-top:1px solid black; width:300px;"></div>
+                                        <t t-esc="doc.user_id.name or ''"/>
+                                    </div>
+                                </div>
+                                <!-- RIGHT BLOCK -->
+                                <div class="col-4" style="padding:5;text-align:left;padding:5px">
+                                    <strong style="text-decoration: underline;">RECEIVED IN GOOD ORDER AND CONDITION</strong><br/>
+                                    <div style="margin-top:80px;">
+                                        <div style="border-top:1px solid black; width:280px;"></div>
+                                        <span>Date / Company Stamp / Signature</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+<!--                            <div class="footer">-->
+<!--                                <span style="float:right;"> <span>Pg: <span class="page"/> of <span class="topage"/></span></span>-->
+<!--                            </div>-->
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+
+        <record id="report_delivery_note_action_id" model="ir.actions.report">
+            <field name="name">Delivery Note</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_module.report_delivery_note_view_id</field>
+            <field name="report_file">sale_module.report_delivery_note_view_id</field>
+            <field name="print_report_name">'Delivery Note - %s' % (object.name or 'Delivery Note').replace('/','')</field>
+            <field name="binding_model_id" ref="stock.model_stock_picking"/>
+            <field name="paperformat_id" ref="sale_module.paperformat_sale_module_custom_id"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

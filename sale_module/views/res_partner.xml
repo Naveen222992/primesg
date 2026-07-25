@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Form View -->
+    <record id="res_partner_inherit_view_form" model="ir.ui.view">
+        <field name="name">res.partner.view.form.inherit.module</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="after">
+                <field name="customer_code" invisible="supplier_rank != 0"/>
+                <field name="vendor_code" invisible="customer_rank != 0"/>
+                <field name="customer_rank"/>
+                <field name="supplier_rank"/>
+            </xpath>
+
+            <xpath expr="//div[@class='o_address_format']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//div[@class='o_address_format']" position="after">
+                <div class="o_address_format">
+                    <field name="street" placeholder="Street..." class="o_address_street"/>
+                    <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                    <field name="city" placeholder="City" class="o_address_city"/>
+                    <field name="state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'/>
+                    <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                    <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                </div>
+                <br/>
+                <br/>
+                <field name="same_as_above"/>
+                <label for="ship_partner_id" string="Ship To"/>
+                <div class="o_address_format">
+                    <field name="ship_partner_id" placeholder="e.g. Brandon Freeman"/>
+                    <field name="ship_street" placeholder="Street..." class="o_address_street"/>
+                    <field name="ship_street2" placeholder="Street 2..." class="o_address_street"/>
+                    <field name="ship_city" placeholder="City" class="o_address_city"/>
+                    <field name="ship_state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'/>
+                    <field name="ship_zip" placeholder="ZIP" class="o_address_zip"/>
+                    <field name="ship_country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='property_delivery_carrier_id']"  position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='property_delivery_carrier_id']"  position="after">
+                <field name="delivery_carrier_ids" widget="many2many_tags"/>
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>
